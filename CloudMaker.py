@@ -1,3 +1,4 @@
+# -----------------------------------
 # Vibe coded with ChatGPT by @blinnen
 # -----------------------------------
 
@@ -7,8 +8,8 @@ import math
 # PARAMETRI DELLA NUVOLA
 # =================================
 
-WIDTH = 70        # larghezza complessiva desiderata
-HEIGHT = 100      # altezza complessiva desiderata
+WIDTH = 50        # larghezza complessiva desiderata
+HEIGHT = 90      # altezza complessiva desiderata
 
 ARC_RADIUS = 10   # raggio nominale dei singoli archi; default 10
 ARC_ANGLE = 90    # angolo dei singoli archi; default 90
@@ -23,8 +24,8 @@ OUTPUT = "./cloud.svg"
 # GENERAZIONE DEL PROFILO
 # =================================
 
-rx = WIDTH / 2 - ARC_RADIUS
-ry = HEIGHT / 2 - ARC_RADIUS
+rx = WIDTH / 2
+ry = HEIGHT / 2
 
 if rx <= 0 or ry <= 0:
     raise ValueError("Dimensions too small for the choosen radius.")
@@ -80,15 +81,22 @@ for i in range(arc_count):
 
     result.append((x, y))
 
-# Creazione del tracciato SVG
+# =================================
+# CREAZIONE DEL TRACCIATO SVG
+# =================================
+
 x0, y0 = result[0]
 path = f"M {x0:.3f},{y0:.3f}"
 
-for i in range(1, arc_count + 1):
-    x, y = result[i % arc_count]
-    px, py = result[(i-1) % arc_count]
+# Punti utilizzati per calcolare il bounding box
+outline_points = []
 
-    chord = math.hypot(x-px, y-py)
+for i in range(arc_count):
+    px, py = result[i]
+    x, y = result[(i + 1) % arc_count]
+
+    chord = math.hypot(x - px, y - py)
+
     radius = chord / (
         2 * math.sin(arc_angle_rad / 2)
     )
@@ -98,13 +106,63 @@ for i in range(1, arc_count + 1):
         f" 0 0 1 {x:.3f},{y:.3f}"
     )
 
+    # Centro dell'arco circolare
+    dx = x - px
+    dy = y - py
+
+    half_chord = chord / 2
+    height = math.sqrt(radius**2 - half_chord**2)
+
+    center_x = (px + x) / 2 - (dy / chord) * height
+    center_y = (py + y) / 2 + (dx / chord) * height
+
+    # Angoli dei due estremi rispetto al centro
+    start_angle = math.atan2(py - center_y, px - center_x)
+    end_angle = math.atan2(y - center_y, x - center_x)
+
+    # Ampiezza dell'arco in senso orario SVG
+    sweep = (end_angle - start_angle) % (2 * math.pi)
+
+    # Campionamento dell'arco
+    arc_samples = 500
+
+    for j in range(arc_samples + 1):
+        angle = start_angle + sweep * j / arc_samples
+
+        sx = center_x + radius * math.cos(angle)
+        sy = center_y + radius * math.sin(angle)
+
+        outline_points.append((sx, sy))
+
 path += " Z"
 
-# Esportazione SVG
+# =================================
+# CALCOLO DELLE DIMENSIONI FINALI
+# =================================
+
+min_x = min(p[0] for p in outline_points)
+max_x = max(p[0] for p in outline_points)
+
+min_y = min(p[1] for p in outline_points)
+max_y = max(p[1] for p in outline_points)
+
+# Margine per lo spessore del contorno
+padding = STROKE_WIDTH / 2
+
+min_x -= padding
+min_y -= padding
+
+svg_width = max_x - min_x + 2 * padding
+svg_height = max_y - min_y + 2 * padding
+
+# =================================
+# ESPORTAZIONE SVG
+# =================================
+
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
-     width="{WIDTH}pt"
-     height="{HEIGHT}pt"
-     viewBox="0 0 {WIDTH} {HEIGHT}">
+     width="{svg_width:.3f}pt"
+     height="{svg_height:.3f}pt"
+     viewBox="{min_x:.3f} {min_y:.3f} {svg_width:.3f} {svg_height:.3f}">
   <path d="{path}"
         fill="{FILL_COLOR}"
         stroke="{STROKE_COLOR}"
@@ -115,5 +173,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
 with open(OUTPUT, "w", encoding="utf-8") as f:
     f.write(svg)
 
-print(f"Nuvola creata:   {OUTPUT}")
-print(f"Numero di archi: {arc_count}")
+print(f"Nuvola creata:      {OUTPUT}")
+print(f"Numero di archi:    {arc_count}")
+print(f"Dimensioni ellisse: {WIDTH} x {HEIGHT} pt")
+print(f"Dimensioni SVG:     {svg_width:.2f} x {svg_height:.2f} pt")
