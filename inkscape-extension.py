@@ -85,23 +85,16 @@ class CloudGenerator(inkex.EffectExtension):
         # ---------------------------------
 
         if self.svg.selection:
-
             selection_bbox = self.svg.selection.bounding_box()
 
             if selection_bbox is None:
-                raise inkex.AbortExtension(
-                    "Unable to determine selection bounds."
-                )
+                raise inkex.AbortExtension("Unable to determine selection bounds.")
 
             target_x = (selection_bbox.left + selection_bbox.right) / 2
             target_y = (selection_bbox.top + selection_bbox.bottom) / 2
 
         else:
-            page_width = self.svg.unittouu(self.svg.get('width'))
-            page_height = self.svg.unittouu(self.svg.get('height'))
-
-            target_x = page_width / 2
-            target_y = page_height / 2
+            target_x, target_y = self.svg.namedview.center
 
         # ---------------------------------
         # 7. Calculate translation
