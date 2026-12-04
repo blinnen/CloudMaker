@@ -97,9 +97,8 @@ class CloudGenerator(inkex.EffectExtension):
             target_y = (selection_bbox.top + selection_bbox.bottom) / 2
 
         else:
-
-            page_width = self.svg.viewport_width
-            page_height = self.svg.viewport_height
+            page_width = self.svg.unittouu(self.svg.get('width'))
+            page_height = self.svg.unittouu(self.svg.get('height'))
 
             target_x = page_width / 2
             target_y = page_height / 2
