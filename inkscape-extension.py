@@ -11,8 +11,8 @@ class CloudGenerator(inkex.EffectExtension):
 
     def add_arguments(self, pars):
 
-        pars.add_argument("--width", type=float, default=50)
-        pars.add_argument("--height", type=float, default=90)
+        pars.add_argument("--width", type=float)
+        pars.add_argument("--height", type=float)
 
         pars.add_argument("--arc_radius", type=float, default=10)
         pars.add_argument("--arc_angle", type=float, default=90)
