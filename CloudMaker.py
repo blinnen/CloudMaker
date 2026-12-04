@@ -5,7 +5,7 @@
 import math
 from bisect import bisect_left
 
-def generate_cloud(WIDTH, HEIGHT, ARC_RADIUS=10, ARC_ANGLE=90, STROKE_WIDTH=0.8, STROKE_COLOR="#000000", FILL_COLOR="none", samples=5000):
+def cloud_svg(WIDTH, HEIGHT, ARC_RADIUS=10, ARC_ANGLE=90, STROKE_WIDTH=0.8, STROKE_COLOR="#000000", FILL_COLOR="none", samples=5000):
     """
     Generates an SVG cloud shape composed of circular arcs distributed along an elliptical guide profile.
 

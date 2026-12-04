@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 
-from CloudMaker import generate_cloud
+from CloudMaker import cloud_svg
 
 
 def main():
@@ -21,7 +21,7 @@ def main():
 
     args = parser.parse_args()
 
-    svg, arc_count, width, height = generate_cloud(
+    svg, arc_count, width, height = cloud_svg(
         WIDTH=args.width,
         HEIGHT=args.height,
         ARC_RADIUS=args.arc_radius,
