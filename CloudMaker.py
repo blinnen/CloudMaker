@@ -1,6 +1,6 @@
-# ------------------------------------------------
-# CloudMaker - Vibe coded with ChatGPT by @blinnen
-# ------------------------------------------------
+# ----------------------------------------------------
+# CloudMaker - MIT Licese - Copyright (c) 2026 blinnen
+# ----------------------------------------------------
 
 import math
 from bisect import bisect_left

@@ -1,3 +1,7 @@
+# ----------------------------------------------------
+# CloudMaker - MIT Licese - Copyright (c) 2026 blinnen
+# ----------------------------------------------------
+
 import inkex
 from inkex import Style
 from CloudMaker import cloud_path
