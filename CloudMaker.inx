@@ -57,6 +57,6 @@
     </effect>
 
     <script>
-        <command location="inx" interpreter="python">inkscape-extension.py</command>
+        <command location="inx" interpreter="python">CloudMaker.inke.py</command>
     </script>
 </inkscape-extension>

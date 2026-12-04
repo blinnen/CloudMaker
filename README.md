@@ -72,14 +72,14 @@ To install the Inkscape integration:
 
 ```text
 cloud_maker.inx
-inkscape-extension.py
+CloudMaker.inke.py
 CloudMaker.py
 ```
 
 Each file has a specific purpose:
 
 - **`cloud_maker.inx`** – Inkscape extension descriptor. Defines the extension metadata, user interface, and input parameters.
-- **`inkscape-extension.py`** – Inkscape integration script. Handles user input, styling, positioning, and insertion of the generated cloud into the current document.
+- **`CloudMaker.inke.py`** – Inkscape integration script. Handles user input, styling, positioning, and insertion of the generated cloud into the current document.
 - **`CloudMaker.py`** – Core geometry module. Generates the SVG path used by the extension.
 
 All three files must be placed in the same directory so that the integration script can import the core geometry module.
@@ -199,7 +199,7 @@ The SVG export tools provide additional styling parameters:
 | `CloudMaker.py` | Core geometry engine and SVG path generation. |
 | `cli.py` | Command-line interface and standalone SVG export. |
 | `cloud_maker.inx` | Inkscape extension descriptor and user interface definition. |
-| `inkscape-extension.py` | Inkscape-specific integration. |
+| `CloudMaker.inke.py` | Inkscape-specific integration. |
 
 The core geometry module is independent of the CLI and Inkscape integration. Both tools use the same geometry engine.
 
