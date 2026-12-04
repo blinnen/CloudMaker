@@ -1,7 +1,8 @@
-<!-- CloudMaker - MIT Licese - Copyright (c) 2026 blinnen -->
-
 <?xml version="1.0" encoding="UTF-8"?>
-<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+<inkscape-extension
+    xmlns="http://www.inkscape.org/namespace/inkscape/extension"
+    translationdomain="cloudmaker">
+
     <name>CloudMaker</name>
     <id>cloud_maker</id>
 
@@ -9,45 +10,47 @@
            type="float"
            min="0.1"
            max="10000"
-           gui-text="Larghezza ellisse (pt)">50</param>
+           _gui-text="Ellipse width (pt)">
+       </param>
 
     <param name="height"
            type="float"
            min="0.1"
            max="10000"
-           gui-text="Altezza ellisse (pt)">90</param>
+           _gui-text="Ellipse height (pt)">
+       </param>
 
     <param name="arc_radius"
            type="float"
            min="0.1"
            max="10000"
-           gui-text="Raggio nominale archi (pt)">10</param>
+           _gui-text="Nominal Arc radius (pt)">10</param>
 
     <param name="arc_angle"
            type="float"
            min="1"
            max="180"
-           gui-text="Angolo archi (gradi)">90</param>
+           _gui-text="Arc angle (degrees)">90</param>
 
     <param name="stroke_width"
            type="float"
            min="0"
            max="1000"
-           gui-text="Spessore contorno (pt)">0.8</param>
+           _gui-text="Stroke width (pt)">0.8</param>
 
     <param name="stroke_color"
            type="string"
-           gui-text="Colore contorno (CSS)">#000000</param>
+           _gui-text="Stroke color (CSS)">#000000</param>
 
     <param name="fill_color"
            type="string"
-           gui-text="Colore riempimento (CSS)">none</param>
+           _gui-text="Fill color (CSS)">none</param>
 
     <param name="samples"
            type="int"
            min="100"
            max="100000"
-           gui-text="Precisione campionamento ellisse">10000</param>
+           _gui-text="Ellipse sampling precision">10000</param>
 
     <effect>
         <object-type>all</object-type>
@@ -59,4 +62,5 @@
     <script>
         <command location="inx" interpreter="python">CloudMaker.inke.py</command>
     </script>
+
 </inkscape-extension>
