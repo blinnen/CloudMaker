@@ -55,6 +55,6 @@
     </effect>
 
     <script>
-        <command interpreter="python">inkscape-extension.py</command>
+        <command location="inx" interpreter="python">inkscape-extension.py</command>
     </script>
 </inkscape-extension>

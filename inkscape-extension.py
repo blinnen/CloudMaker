@@ -98,8 +98,8 @@ class CloudGenerator(inkex.EffectExtension):
 
         else:
 
-            page_width = self.svg.width
-            page_height = self.svg.height
+            page_width = self.svg.viewport_width
+            page_height = self.svg.viewport_height
 
             target_x = page_width / 2
             target_y = page_height / 2
